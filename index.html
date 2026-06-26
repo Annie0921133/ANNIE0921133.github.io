@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="凌以安的個人電子名片。" />
+    <title>凌以安 | 個人電子名片</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <canvas id="auroraCanvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="回到首頁">
+        <span class="brand-mark">LA</span>
+        <span data-i18n="brand">凌以安</span>
+      </a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#about" data-i18n="navAbout">關於</a>
+        <a href="#timeline" data-i18n="navTimeline">事蹟</a>
+        <a href="#work" data-i18n="navWork">作品</a>
+        <a href="#contact" data-i18n="navContact">聯絡</a>
+      </nav>
+      <div class="controls" aria-label="顯示偏好">
+        <button class="control-btn" id="langToggle" type="button" aria-label="切換語言">
+          <span data-i18n="langButton">EN</span>
+        </button>
+        <button class="control-btn" id="themeToggle" type="button" aria-label="切換深淺色主題">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-i18n="heroEyebrow">互動設計師 / 創意工程師</p>
+          <h1 data-i18n="heroName">凌以安</h1>
+          <p class="hero-line" data-i18n="heroIntro">我把資料、影像與人機互動揉成會發光的介面，讓複雜想法一眼就能被理解。</p>
+          <div class="hero-actions">
+            <a class="primary-link magnet" href="#contact" data-i18n="heroCta">開始聯絡</a>
+            <a class="ghost-link magnet" href="#work" data-i18n="heroSecond">瀏覽作品</a>
+          </div>
+        </div>
+
+        <div class="hero-device reveal" aria-label="個人資料視覺卡片">
+          <div class="device-shell">
+            <div class="device-glow"></div>
+            <div class="profile-orbit">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="avatar-card">
+              <div class="avatar-visual" aria-hidden="true"><div class="avatar-face"></div></div>
+              <div>
+                <p class="mini-label" data-i18n="statusLabel">目前狀態</p>
+                <strong data-i18n="statusText">正在打造沉浸式資料劇場</strong>
+              </div>
+            </div>
+            <div class="signal-grid" aria-hidden="true">
+              <span style="--h: 48%"></span><span style="--h: 76%"></span><span style="--h: 34%"></span>
+              <span style="--h: 92%"></span><span style="--h: 58%"></span><span style="--h: 84%"></span><span style="--h: 42%"></span>
+            </div>
+            <div class="device-caption">
+              <span data-i18n="heroMetricOne">8 年創作經驗</span>
+              <span data-i18n="heroMetricTwo">42 個實驗專案</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="專長跑馬燈">
+        <div class="marquee-track">
+          <span data-i18n="marqueeA">生成式視覺</span><span>UX Systems</span><span data-i18n="marqueeB">資料敘事</span>
+          <span>Creative Coding</span><span data-i18n="marqueeC">品牌互動</span><span>Motion Lab</span>
+          <span data-i18n="marqueeA">生成式視覺</span><span>UX Systems</span><span data-i18n="marqueeB">資料敘事</span><span>Creative Coding</span>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="aboutEyebrow">關於我</p>
+          <h2 data-i18n="aboutTitle">不是單純把畫面做漂亮，而是讓畫面有自己的節奏。</h2>
+        </div>
+        <div class="about-grid">
+          <article class="glass-panel reveal">
+            <h3 data-i18n="aboutCardOneTitle">人格設定</h3>
+            <p data-i18n="aboutCardOneText">虛構人物凌以安，住在台北，白天是產品設計顧問，晚上研究聲音視覺化與互動裝置。</p>
+          </article>
+          <article class="glass-panel reveal">
+            <h3 data-i18n="aboutCardTwoTitle">興趣</h3>
+            <p data-i18n="aboutCardTwoText">喜歡合成器、城市夜跑、黑咖啡、科幻小說，也會把週末拿去做奇怪的瀏覽器實驗。</p>
+          </article>
+          <article class="glass-panel reveal">
+            <h3 data-i18n="aboutCardThreeTitle">擅長</h3>
+            <p data-i18n="aboutCardThreeText">將研究洞察轉成設計系統、互動原型、動態敘事與可被團隊長期維護的前端介面。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section specs" aria-label="個人亮點">
+        <div class="spec-card reveal"><span class="spec-number" data-count="128">0</span><p data-i18n="specOne">場工作坊與演講</p></div>
+        <div class="spec-card reveal"><span class="spec-number" data-count="24">0</span><p data-i18n="specTwo">座互動展示設計</p></div>
+        <div class="spec-card reveal"><span class="spec-number" data-count="16">0</span><p data-i18n="specThree">個跨國品牌合作</p></div>
+        <div class="spec-card reveal"><span class="spec-number" data-count="4">0</span><p data-i18n="specFour">項設計獎入圍</p></div>
+      </section>
+
+      <section class="section timeline-section" id="timeline">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="timelineEyebrow">事蹟</p>
+          <h2 data-i18n="timelineTitle">一條由好奇心推進的假履歷。</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><time>2026</time><div><h3 data-i18n="timeOneTitle">策展「Signal Garden」</h3><p data-i18n="timeOneText">把即時環境資料轉成聲音、光束與觀眾可觸碰的動態植物。</p></div></article>
+          <article class="timeline-item reveal"><time>2025</time><div><h3 data-i18n="timeTwoTitle">打造 AI 品牌互動實驗室</h3><p data-i18n="timeTwoText">協助新創團隊把產品資料變成可展示、可操作、可分享的故事。</p></div></article>
+          <article class="timeline-item reveal"><time>2024</time><div><h3 data-i18n="timeThreeTitle">獲選亞洲新銳互動設計名單</h3><p data-i18n="timeThreeText">以「可呼吸的儀表板」系列入圍年度數位體驗設計獎。</p></div></article>
+          <article class="timeline-item reveal"><time>2022</time><div><h3 data-i18n="timeFourTitle">成立個人工作室</h3><p data-i18n="timeFourText">專注在設計系統、動態資料呈現與產品原型開發。</p></div></article>
+        </div>
+      </section>
+
+      <section class="section work" id="work">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="workEyebrow">代表作品</p>
+          <h2 data-i18n="workTitle">像產品發表會一樣展示一個人。</h2>
+        </div>
+        <div class="work-grid">
+          <article class="work-card reveal"><div class="work-visual visual-one" aria-hidden="true"></div><h3 data-i18n="workOneTitle">Nebula Desk</h3><p data-i18n="workOneText">給創作者使用的沉浸式任務面板，依注意力狀態重組資訊密度。</p></article>
+          <article class="work-card reveal"><div class="work-visual visual-two" aria-hidden="true"></div><h3 data-i18n="workTwoTitle">Pulse Atlas</h3><p data-i18n="workTwoText">把城市交通、天氣與社群情緒變成可捲動的互動地圖故事。</p></article>
+          <article class="work-card reveal"><div class="work-visual visual-three" aria-hidden="true"></div><h3 data-i18n="workThreeTitle">Echo Persona</h3><p data-i18n="workThreeText">一套用聲音建立品牌人格的網頁體驗，包含即時波形與色彩生成。</p></article>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="contact-panel reveal">
+          <p class="eyebrow" data-i18n="contactEyebrow">聯絡我</p>
+          <h2 data-i18n="contactTitle">有想法，就讓它先亮起來。</h2>
+          <p data-i18n="contactText">歡迎找我聊產品概念、互動展覽、品牌網站、創意前端或任何還沒有名字的怪點子。</p>
+          <div class="contact-links">
+            <a class="magnet" href="mailto:hello@lin-yian.example">hello@lin-yian.example</a>
+            <a class="magnet" href="#">Instagram</a>
+            <a class="magnet" href="#">LinkedIn</a>
+            <a class="magnet" href="#">GitHub</a>
+            <a class="magnet" href="#">Threads</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span data-i18n="footer">© 2026 凌以安。此網站使用虛擬資料製作。</span>
+    </footer>
+  </body>
+</html>
